@@ -1,9 +1,10 @@
 package main
 
 import (
-	"fmt"
+	"os"
+	"strconv"
 )
 
-func main()  {
-	fmt.Println("Hello World")
+func main() {
+	println("arg length: " + strconv.Itoa(len(os.Args)))
 }
