@@ -2,9 +2,12 @@ package main
 
 import (
 	"os"
-	"strconv"
 )
 
 func main() {
-	println("arg length: " + strconv.Itoa(len(os.Args)))
+	if len(os.Args) < 2 {
+		print(`Uage:
+    gat [FILE]...
+`)
+	}
 }
