@@ -11,7 +11,11 @@ func main() {
 `)
 	}
 
-	for _, filename := range os.Args {
+	for i, filename := range os.Args {
+		if i == 0 {
+			continue
+		}
+
 		println(filename)
 	}
 }
