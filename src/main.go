@@ -10,4 +10,8 @@ func main() {
     gat [FILE]...
 `)
 	}
+
+	for _, filename := range os.Args {
+		println(filename)
+	}
 }
