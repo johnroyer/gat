@@ -1,9 +1,5 @@
 package reader
 
-import (
-	"os"
-)
-
-func GetFileType(file *os.File) string {
-	return "unknown"
+func GetFileType(filename string) string {
+	return "other"
 }
