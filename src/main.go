@@ -1,6 +1,7 @@
 package main
 
 import (
+	"gat/src/reader"
 	"os"
 )
 
@@ -16,6 +17,12 @@ func main() {
 			continue
 		}
 
-		println(filename)
+		file, err := os.Open(filename)
+		if err != nil {
+			continue
+		}
+		defer file.Close()
+
+		println(reader.GetFileType(file))
 	}
 }
