@@ -46,3 +46,23 @@ func TestGetFileTypeGzip(t *testing.T) {
 		t.Error("Expected file type: gzip, actual: " + actual)
 	}
 }
+
+func TestGetFileTypeBineryUnknown(t *testing.T) {
+	targetFile := "testdata/binary.bin"
+
+	file, _ := os.Open(targetFile)
+	defer file.Close()
+
+	bufferReader := bufio.NewReader(file)
+
+	expected := "unknown"
+	actual, err := reader.GetFileType(bufferReader)
+
+	if err != nil {
+		t.Error("Unexpected error while readding file: " + err.Error())
+	}
+
+	if expected != actual {
+		t.Error("Expected file type: gzip, actual: " + actual)
+	}
+}
