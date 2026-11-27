@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bufio"
 	"gat/src/reader"
 	"os"
 )
@@ -22,7 +23,8 @@ func main() {
 			continue
 		}
 		defer file.Close()
+		buffferReader := bufio.NewReader(file)
 
-		println(reader.GetFileType(file))
+		println(reader.GetFileType(buffferReader))
 	}
 }

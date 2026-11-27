@@ -3,15 +3,13 @@ package reader
 import (
 	"bufio"
 	"bytes"
-	"os"
 )
 
 var KnownFileHeaders = map[string][]byte{
 	"gzip": {0x1F, 0x8B},
 }
 
-func GetFileType(file *os.File) (string, error) {
-	reader := bufio.NewReader(file)
+func GetFileType(reader *bufio.Reader) (string, error) {
 	for fileType, headerBytes := range KnownFileHeaders {
 		headerLength := len(headerBytes)
 
