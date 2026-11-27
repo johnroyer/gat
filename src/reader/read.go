@@ -10,13 +10,7 @@ var KnownFileHeaders = map[string][]byte{
 	"gzip": {0x1F, 0x8B},
 }
 
-func GetFileType(filename string) (string, error) {
-	file, err := os.Open(filename)
-	if err != nil {
-		return "", err
-	}
-	defer file.Close()
-
+func GetFileType(file *os.File) (string, error) {
 	reader := bufio.NewReader(file)
 	for fileType, headerBytes := range KnownFileHeaders {
 		headerLength := len(headerBytes)
