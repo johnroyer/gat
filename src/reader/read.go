@@ -1,5 +1,5 @@
 package reader
 
-func GetFileType(filename string) string {
-	return "other"
+var KnownFileHeaders = map[string][]byte{
+	"gzip": {0x1F, 0x8B},
 }
