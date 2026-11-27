@@ -19,11 +19,11 @@ func TestGetFileTypePlainText(t *testing.T) {
 	actual, err := reader.GetFileType(bufferReader)
 
 	if err != nil {
-		t.Error("Unexpected error while readding file: " + err.Error())
+		t.Error("Unexpected error while reading file: " + err.Error())
 	}
 
 	if expected != actual {
-		t.Error("Expected file type: gzip, actual: " + actual)
+		t.Error("Expected file type: unknown, actual: " + actual)
 	}
 }
 
@@ -59,11 +59,11 @@ func TestGetFileTypeBineryUnknown(t *testing.T) {
 	actual, err := reader.GetFileType(bufferReader)
 
 	if err != nil {
-		t.Error("Unexpected error while readding file: " + err.Error())
+		t.Error("Unexpected error while reading file: " + err.Error())
 	}
 
 	if expected != actual {
-		t.Error("Expected file type: gzip, actual: " + actual)
+		t.Error("Expected file type: unknown, actual: " + actual)
 	}
 }
 
@@ -79,7 +79,7 @@ func TestGetFileTypeEmptyFile(t *testing.T) {
 	actual, err := reader.GetFileType(bufferReader)
 
 	if err != nil {
-		t.Error("Unexpected error while readding file: " + err.Error())
+		t.Error("Unexpected error while reading file: " + err.Error())
 	}
 
 	if expected != actual {
