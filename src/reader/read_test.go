@@ -7,7 +7,7 @@ import (
 	"testing"
 )
 
-func TestGetFileType(t *testing.T) {
+func TestGetFileTypeGzip(t *testing.T) {
 	targetFile := "testdata/zipped.gz"
 
 	file, _ := os.Open(targetFile)
