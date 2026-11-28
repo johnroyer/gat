@@ -32,7 +32,7 @@ func GetFileType(reader *bufio.Reader) (string, error) {
 func ReadGz(reader io.Reader, writer io.Writer) error {
 	gzReader, err := gzip.NewReader(reader)
 	if err != nil {
-		println(err.Error())
+		return err
 	}
 
 	if _, err := io.Copy(os.Stdout, gzReader); err != nil {
