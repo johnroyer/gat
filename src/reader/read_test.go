@@ -2,6 +2,7 @@ package reader_test
 
 import (
 	"bufio"
+	"bytes"
 	"gat/src/reader"
 	"os"
 	"testing"
@@ -85,4 +86,21 @@ func TestGetFileTypeEmptyFile(t *testing.T) {
 	if expected != actual {
 		t.Error("Expected file type: unknown, actual: " + actual)
 	}
+}
+
+func TestReadFromGzipFile(t *testing.T) {
+	targetFile := "testdata/zipped.gz"
+
+	file, _ := os.Open(targetFile)
+	defer file.Close()
+
+	bufferReader := bufio.NewReader(file)
+	var content bytes.Buffer
+
+	err := reader.ReadGz(bufferReader, &content)
+	if err != nil {
+		t.Error("unexpected error while reading Gzip file: " + err.Error())
+	}
+
+	bytes.Compare(content.Bytes(), []byte("hello"))
 }
