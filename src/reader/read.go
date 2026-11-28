@@ -3,7 +3,6 @@ package reader
 import (
 	"bufio"
 	"bytes"
-	"compress/gzip"
 	"io"
 	"os"
 
