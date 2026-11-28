@@ -51,5 +51,4 @@ func ReadGz(reader io.Reader, writer io.Writer) error {
 			return readError
 		}
 	}
-	return nil
 }
