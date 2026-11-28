@@ -4,9 +4,6 @@ import (
 	"bufio"
 	"bytes"
 	"io"
-	"os"
-
-	"github.com/klauspost/compress/gzip"
 )
 
 var KnownFileHeaders = map[string][]byte{
