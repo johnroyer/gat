@@ -3,6 +3,7 @@ package main
 import (
 	"bufio"
 	"gat/src/reader"
+	"io"
 	"os"
 )
 
@@ -25,6 +26,16 @@ func main() {
 		defer file.Close()
 		bufferReader := bufio.NewReader(file)
 
-		println(reader.GetFileType(bufferReader))
+		fileType, err := reader.GetFileType(bufferReader)
+		if err != nil {
+			continue
+		}
+
+		switch fileType {
+		case "gzip":
+			_ = reader.ReadGz(bufferReader, os.Stdout)
+		default:
+			_, _ = io.Copy(os.Stdout, bufferReader)
+		}
 	}
 }
