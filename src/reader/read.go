@@ -3,6 +3,11 @@ package reader
 import (
 	"bufio"
 	"bytes"
+	"compress/gzip"
+	"io"
+	"os"
+
+	"github.com/klauspost/compress/gzip"
 )
 
 var KnownFileHeaders = map[string][]byte{
@@ -23,4 +28,16 @@ func GetFileType(reader *bufio.Reader) (string, error) {
 	}
 
 	return "unknown", nil
+}
+
+func ReadGz(reader *bufio.Reader) error {
+	gzReader, err := gzip.NewReader(reader)
+	if err != nil {
+		println(err.Error())
+	}
+
+	if _, err := io.Copy(os.Stdout, gzReader); err != nil {
+		return err
+	}
+	return nil
 }
