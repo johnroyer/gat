@@ -7,7 +7,7 @@ import (
 	"os"
 )
 
-type CompressedFileReader interface {
+type compressedFileReader interface {
 	GetHeader() []byte
 	ReadTo(writer io.Writer) error
 }
@@ -35,11 +35,11 @@ func (DefaultFileReader) ReadTo(writer io.Writer) error {
 }
 
 // available decompressors
-var availableReaders = []CompressedFileReader{
+var availableReaders = []compressedFileReader{
 	GzipReader{},
 }
 
-func detectFileType(filename string) (CompressedFileReader, error) {
+func detectFileType(filename string) (compressedFileReader, error) {
 	file, err := os.Open(filename)
 	if err != nil {
 		return nil, err
