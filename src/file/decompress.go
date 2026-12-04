@@ -11,19 +11,19 @@ type CompressedFileReader interface {
 	ReadTo(writer io.Writer) error
 }
 
-type GzipDecompressor struct{}
+type GzipReader struct{}
 
-func (GzipDecompressor) header() []byte {
+func (GzipReader) header() []byte {
 	return []byte{0x1F, 0x8B}
 }
 
-func (GzipDecompressor) ReadTo(writer io.Writer) error {
+func (GzipReader) ReadTo(writer io.Writer) error {
 	return nil
 }
 
 // available decompressors
-var availableReaders = []Decompressor{
-	GzipDecompressor{},
+var availableReaders = []CompressedFileReader{
+	GzipReader{},
 }
 
 func detectFileType(filename string) (Decompressor, error) {
