@@ -7,13 +7,13 @@ import (
 )
 
 type CompressedFileReader interface {
-	header() []byte
+	GetHeader() []byte
 	ReadTo(writer io.Writer) error
 }
 
 type GzipReader struct{}
 
-func (GzipReader) header() []byte {
+func (GzipReader) GetHeader() []byte {
 	return []byte{0x1F, 0x8B}
 }
 
