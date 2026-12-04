@@ -2,6 +2,7 @@ package file
 
 import (
 	"bufio"
+	"bytes"
 	"io"
 	"os"
 )
@@ -26,13 +27,22 @@ var availableReaders = []CompressedFileReader{
 	GzipReader{},
 }
 
-func detectFileType(filename string) (Decompressor, error) {
+func detectFileType(filename string) (CompressedFileReader, error) {
 	file, err := os.Open(filename)
 	if err != nil {
 		return nil, err
 	}
 
 	bufferReader := bufio.NewReader(file)
+	for _, reader := range availableReaders {
+		header := reader.GetHeader()
+		fileHeader, err := bufferReader.Peek(len(header))
+		if err != nil {
+			return nil, err
+		}
 
-	// TODO: get available decompressor and check file type
+		if bytes.Equal(fileHeader, header) {
+			return reader, nil
+		}
+	}
 }
