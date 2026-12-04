@@ -124,3 +124,20 @@ func TestReadFromGzipFile(t *testing.T) {
 
 	bytes.Compare(content.Bytes(), []byte("hello"))
 }
+
+func TestReadFromBzip2File(t *testing.T) {
+	targetFile := "testdata/zipped.bz2"
+
+	file, _ := os.Open(targetFile)
+	defer file.Close()
+
+	bufferReader := bufio.NewReader(file)
+	var content bytes.Buffer
+
+	err := reader.ReadBzip2(bufferReader, &content)
+	if err != nil {
+		t.Error("unexpected error while reading Bzip2 file: " + err.Error())
+	}
+
+	bytes.Compare(content.Bytes(), []byte("hello"))
+}
