@@ -3,6 +3,7 @@ package reader
 import (
 	"bufio"
 	"bytes"
+	"compress/bzip2"
 	"io"
 
 	"github.com/klauspost/compress/gzip"
@@ -38,6 +39,28 @@ func ReadGz(reader io.Reader, writer io.Writer) error {
 	buffer := make([]byte, 32*1024)
 	for {
 		n, readError := gzReader.Read(buffer)
+
+		if n > 0 {
+			if _, writeError := writer.Write(buffer[:n]); writeError != nil {
+				return writeError
+			}
+		}
+
+		if readError != nil {
+			if readError == io.EOF {
+				return nil
+			}
+			return readError
+		}
+	}
+}
+
+func ReadBzip2(reader io.Reader, writer bufio.Writer) error {
+	bzipReader := bzip2.NewReader(reader)
+
+	buffer := make([]byte, 32*1024)
+	for {
+		n, readError := bzipReader.Read(buffer)
 
 		if n > 0 {
 			if _, writeError := writer.Write(buffer[:n]); writeError != nil {
