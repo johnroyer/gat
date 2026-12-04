@@ -9,12 +9,17 @@ import (
 
 // public file reader interface
 
-type FileReader interface {
+type compressedFileReader interface {
 	CopyTo(writer io.Writer) error
+}
+
+type fileHeader struct {
+	header []byte
 }
 
 // Gzip file reader
 type GzipReader struct {
+	fileHeader
 }
 
 func (GzipReader) CopyTo(writer io.Writer) error {
@@ -23,6 +28,7 @@ func (GzipReader) CopyTo(writer io.Writer) error {
 
 // if file type is unknow, use default reader
 type DefaultFileReader struct {
+	fileHeader
 }
 
 func (DefaultFileReader) CopyTo(writer io.Writer) error {
@@ -30,7 +36,10 @@ func (DefaultFileReader) CopyTo(writer io.Writer) error {
 }
 
 // available decompressors
-var availableReaders = []compressedFileReader{}
+var availableReaders = []compressedFileReader{
+	GzipReader{fileHeader{header: []byte{0x1f, 0x8b}}},
+	DefaultFileReader{fileHeader{header: nil}},
+}
 
 func detectFileType(filename string) (compressedFileReader, error) {
 	file, err := os.Open(filename)
