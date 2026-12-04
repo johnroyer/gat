@@ -10,14 +10,14 @@ import (
 // public file reader interface
 
 type FileReader interface {
-	ReadTo(writer io.Writer) error
+	CopyTo(writer io.Writer) error
 }
 
 type fileReader struct {
 	filename string
 }
 
-func (filename *fileReader) ReadTo(writer io.Writer) error {
+func (filename *fileReader) CopyTo(writer io.Writer) error {
 	// read file content to writer
 }
 
@@ -29,7 +29,7 @@ func NewReader(filename string) (FileReader, error) {
 
 type compressedFileReader interface {
 	GetHeader() []byte
-	ReadTo(writer io.Writer) error
+	CopyTo(writer io.Writer) error
 }
 
 // Gzip file reader
@@ -39,7 +39,7 @@ func (GzipReader) GetHeader() []byte {
 	return []byte{0x1F, 0x8B}
 }
 
-func (GzipReader) ReadTo(writer io.Writer) error {
+func (GzipReader) CopyTo(writer io.Writer) error {
 	return nil
 }
 
@@ -50,7 +50,7 @@ func (DefaultFileReader) GetHeader() []byte {
 	return nil
 }
 
-func (DefaultFileReader) ReadTo(writer io.Writer) error {
+func (DefaultFileReader) CopyTo(writer io.Writer) error {
 	return nil
 }
 
