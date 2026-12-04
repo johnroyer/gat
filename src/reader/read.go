@@ -55,7 +55,7 @@ func ReadGz(reader io.Reader, writer io.Writer) error {
 	}
 }
 
-func ReadBzip2(reader io.Reader, writer bufio.Writer) error {
+func ReadBzip2(reader io.Reader, writer io.Writer) error {
 	bzipReader := bzip2.NewReader(reader)
 
 	buffer := make([]byte, 32*1024)
