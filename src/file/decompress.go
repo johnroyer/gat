@@ -21,6 +21,11 @@ func (GzipDecompressor) ReadTo(writer io.Writer) error {
 	return nil
 }
 
+// available decompressors
+var availableReaders = []Decompressor{
+	GzipDecompressor{},
+}
+
 func detectFileType(filename string) (Decompressor, error) {
 	file, err := os.Open(filename)
 	if err != nil {
