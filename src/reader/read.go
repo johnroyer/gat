@@ -9,7 +9,8 @@ import (
 )
 
 var KnownFileHeaders = map[string][]byte{
-	"gzip": {0x1F, 0x8B},
+	"gzip":  {0x1F, 0x8B},
+	"bzip2": {0x42, 0x5A}, // 'BZ' in bytes
 }
 
 func GetFileType(reader *bufio.Reader) (string, error) {
