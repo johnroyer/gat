@@ -36,31 +36,29 @@ func ReadGz(reader io.Reader, writer io.Writer) error {
 		return err
 	}
 
-	buffer := make([]byte, 32*1024)
-	for {
-		n, readError := gzReader.Read(buffer)
-
-		if n > 0 {
-			if _, writeError := writer.Write(buffer[:n]); writeError != nil {
-				return writeError
-			}
-		}
-
-		if readError != nil {
-			if readError == io.EOF {
-				return nil
-			}
-			return readError
-		}
+	err = writeStdout(gzReader, writer)
+	if err != nil {
+		return err
+	} else {
+		return nil
 	}
 }
 
 func ReadBzip2(reader io.Reader, writer io.Writer) error {
 	bzipReader := bzip2.NewReader(reader)
 
+	err := writeStdout(bzipReader, writer)
+	if err != nil {
+		return err
+	} else {
+		return nil
+	}
+}
+
+func writeStdout(reader io.Reader, writer io.Writer) error {
 	buffer := make([]byte, 32*1024)
 	for {
-		n, readError := bzipReader.Read(buffer)
+		n, readError := reader.Read(buffer)
 
 		if n > 0 {
 			if _, writeError := writer.Write(buffer[:n]); writeError != nil {
