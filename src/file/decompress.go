@@ -6,7 +6,7 @@ import (
 	"os"
 )
 
-type Decompressor interface {
+type CompressedFileReader interface {
 	header() []byte
 	ReadTo(writer io.Writer) error
 }
