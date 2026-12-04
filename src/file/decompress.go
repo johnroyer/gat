@@ -1,6 +1,10 @@
 package file
 
-import "io"
+import (
+	"bufio"
+	"io"
+	"os"
+)
 
 type Decompressor interface {
 	header() []byte
@@ -15,4 +19,15 @@ func (GzipDecompressor) header() []byte {
 
 func (GzipDecompressor) ReadTo(writer io.Writer) error {
 	return nil
+}
+
+func detectFileType(filename string) (Decompressor, error) {
+	file, err := os.Open(filename)
+	if err != nil {
+		return nil, err
+	}
+
+	bufferReader := bufio.NewReader(file)
+
+	// TODO: get available decompressor and check file type
 }
