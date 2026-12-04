@@ -13,30 +13,8 @@ type FileReader interface {
 	CopyTo(writer io.Writer) error
 }
 
-type fileReader struct {
-	filename string
-}
-
-func (filename *fileReader) CopyTo(writer io.Writer) error {
-	// read file content to writer
-}
-
-func NewReader(filename string) (FileReader, error) {
-	// TODO: return FileReader
-}
-
-// custom file reader
-
-type compressedFileReader interface {
-	GetHeader() []byte
-	CopyTo(writer io.Writer) error
-}
-
 // Gzip file reader
-type GzipReader struct{}
-
-func (GzipReader) GetHeader() []byte {
-	return []byte{0x1F, 0x8B}
+type GzipReader struct {
 }
 
 func (GzipReader) CopyTo(writer io.Writer) error {
@@ -44,10 +22,7 @@ func (GzipReader) CopyTo(writer io.Writer) error {
 }
 
 // if file type is unknow, use default reader
-type DefaultFileReader struct{}
-
-func (DefaultFileReader) GetHeader() []byte {
-	return nil
+type DefaultFileReader struct {
 }
 
 func (DefaultFileReader) CopyTo(writer io.Writer) error {
@@ -55,9 +30,7 @@ func (DefaultFileReader) CopyTo(writer io.Writer) error {
 }
 
 // available decompressors
-var availableReaders = []compressedFileReader{
-	GzipReader{},
-}
+var availableReaders = []compressedFileReader{}
 
 func detectFileType(filename string) (compressedFileReader, error) {
 	file, err := os.Open(filename)
