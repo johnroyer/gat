@@ -12,6 +12,7 @@ type CompressedFileReader interface {
 	ReadTo(writer io.Writer) error
 }
 
+// Gzip file reader
 type GzipReader struct{}
 
 func (GzipReader) GetHeader() []byte {
@@ -22,9 +23,21 @@ func (GzipReader) ReadTo(writer io.Writer) error {
 	return nil
 }
 
+// if file type is unknow, use default reader
+type DefaultFileReader struct{}
+
+func (DefaultFileReader) GetHeader() []byte {
+	return nil
+}
+
+func (DefaultFileReader) ReadTo(writer io.Writer) error {
+	return nil
+}
+
 // available decompressors
 var availableReaders = []CompressedFileReader{
 	GzipReader{},
+	DefaultFileReader{},
 }
 
 func detectFileType(filename string) (CompressedFileReader, error) {
