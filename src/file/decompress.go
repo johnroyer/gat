@@ -57,15 +57,15 @@ func detectFileType(filename string) (compressedFileHandler, error) {
 	}
 
 	bufferReader := bufio.NewReader(file)
-	for _, reader := range availableReaders {
-		header := reader.GetHeader()
+	for _, handler := range availableReaders {
+		header := handler.getHeader()
 		fileHeader, err := bufferReader.Peek(len(header))
 		if err != nil {
 			return nil, err
 		}
 
 		if bytes.Equal(fileHeader, header) {
-			return reader, nil
+			return handler, nil
 		}
 	}
 
