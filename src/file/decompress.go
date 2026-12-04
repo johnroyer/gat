@@ -11,10 +11,15 @@ import (
 
 type compressedFileReader interface {
 	CopyTo(writer io.Writer) error
+	getHeader() []byte
 }
 
 type fileHeader struct {
 	header []byte
+}
+
+func (handler fileHeader) getHeader() []byte {
+	return handler.header
 }
 
 // Gzip file reader
