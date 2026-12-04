@@ -7,6 +7,26 @@ import (
 	"os"
 )
 
+// public file reader interface
+
+type FileReader interface {
+	ReadTo(writer io.Writer) error
+}
+
+type fileReader struct {
+	filename string
+}
+
+func (filename *fileReader) ReadTo(writer io.Writer) error {
+	// read file content to writer
+}
+
+func NewReader(filename string) (FileReader, error) {
+	// TODO: return FileReader
+}
+
+// custom file reader
+
 type compressedFileReader interface {
 	GetHeader() []byte
 	ReadTo(writer io.Writer) error
