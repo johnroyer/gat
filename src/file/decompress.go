@@ -37,7 +37,6 @@ func (DefaultFileReader) ReadTo(writer io.Writer) error {
 // available decompressors
 var availableReaders = []CompressedFileReader{
 	GzipReader{},
-	DefaultFileReader{},
 }
 
 func detectFileType(filename string) (CompressedFileReader, error) {
@@ -58,4 +57,6 @@ func detectFileType(filename string) (CompressedFileReader, error) {
 			return reader, nil
 		}
 	}
+
+	return DefaultFileReader{}, nil
 }
