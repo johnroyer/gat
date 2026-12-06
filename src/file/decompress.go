@@ -13,7 +13,7 @@ type CompressedFileReader interface {
 	CopyTo(writer io.Writer) error
 }
 
-func NewHandler(filename string) (compressedFileHandler, error) {
+func NewHandler(filename string) (CompressedFileReader, error) {
 	fileHandler, err := detectFileType(filename)
 	if err != nil {
 		return nil, err
