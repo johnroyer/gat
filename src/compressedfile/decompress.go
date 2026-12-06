@@ -37,6 +37,7 @@ func (handler fileHeader) getHeader() []byte {
 // Gzip compressedfile reader
 type gzipReader struct {
 	fileHeader
+	reader *bufio.Reader
 }
 
 func (gzipReader) CopyTo(writer io.Writer) error {
@@ -46,6 +47,7 @@ func (gzipReader) CopyTo(writer io.Writer) error {
 // if compressedfile type is unknow, use default reader
 type defaultFileReader struct {
 	fileHeader
+	reader *bufio.Reader
 }
 
 func (defaultFileReader) CopyTo(writer io.Writer) error {
@@ -54,8 +56,8 @@ func (defaultFileReader) CopyTo(writer io.Writer) error {
 
 // available decompressors
 var availableReaders = []compressedFileHandler{
-	gzipReader{fileHeader{header: []byte{0x1f, 0x8b}}},
-	defaultFileReader{fileHeader{header: nil}},
+	gzipReader{fileHeader{header: []byte{0x1f, 0x8b}}, nil},
+	defaultFileReader{fileHeader{header: nil}, nil},
 }
 
 func detectFileType(filename string) (compressedFileHandler, error) {
