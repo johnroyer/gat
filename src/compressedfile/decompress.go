@@ -71,7 +71,7 @@ type defaultFileReader struct {
 	reader *bufio.Reader
 }
 
-func (defaultFileReader) CopyTo(writer io.Writer) error {
+func (r defaultFileReader) CopyTo(writer io.Writer) error {
 	buffer := make([]byte, 1024*1024)
 	for {
 		size, err := r.reader.Read(buffer)
