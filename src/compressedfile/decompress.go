@@ -4,7 +4,6 @@ import (
 	"bufio"
 	"bytes"
 	"io"
-	"os"
 )
 
 // public compressedfile reader interface
@@ -13,8 +12,8 @@ type CompressedFileReader interface {
 	CopyTo(writer io.Writer) error
 }
 
-func NewHandler(filename string) (CompressedFileReader, error) {
-	fileHandler, err := detectFileType(filename)
+func NewHandler(reader io.Reader) (CompressedFileReader, error) {
+	fileHandler, err := detectFileType(reader)
 	if err != nil {
 		return nil, err
 	}
@@ -71,13 +70,8 @@ var availableReaders = []compressedFileHandler{
 	defaultFileReader{fileHeader{header: nil}, nil},
 }
 
-func detectFileType(filename string) (compressedFileHandler, error) {
-	file, err := os.Open(filename)
-	if err != nil {
-		return nil, err
-	}
-
-	bufferReader := bufio.NewReader(file)
+func detectFileType(reader io.Reader) (compressedFileHandler, error) {
+	bufferReader := bufio.NewReader(reader)
 	for _, handler := range availableReaders {
 		header := handler.getHeader()
 		fileHeader, err := bufferReader.Peek(len(header))
