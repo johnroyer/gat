@@ -76,7 +76,6 @@ func detectFileType(filename string) (compressedFileHandler, error) {
 	if err != nil {
 		return nil, err
 	}
-	defer file.Close()
 
 	bufferReader := bufio.NewReader(file)
 	for _, handler := range availableReaders {
