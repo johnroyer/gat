@@ -13,6 +13,14 @@ type CompressedFileReader interface {
 	CopyTo(writer io.Writer) error
 }
 
+func New(filename string) (compressedFileHandler, error) {
+	fileHandler, err := detectFileType(filename)
+	if err != nil {
+		return nil, err
+	}
+	return fileHandler, nil
+}
+
 type compressedFileHandler interface {
 	CompressedFileReader
 	getHeader() []byte
