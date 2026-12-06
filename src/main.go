@@ -17,11 +17,26 @@ func main() {
 			continue
 		}
 
-		fileHandler, err := compressedfile.NewHandler(filename)
-		if err != nil {
-			println("failed to open or read file: " + filename)
-			continue
-		}
-		fileHandler.CopyTo(os.Stdout)
+		printFile(filename)
+	}
+}
+
+func printFile(filename string) {
+	file, err := os.Open(filename)
+	if err != nil {
+		println("failed ot open file:" + filename)
+	}
+	defer file.Close()
+
+	fileHandler, err := compressedfile.NewHandler(file)
+	if err != nil {
+		println("failed to read file: " + filename)
+	}
+	if fileHandler == nil {
+		println("failed to read file: " + filename)
+	}
+	err = fileHandler.CopyTo(os.Stdout)
+	if err != nil {
+		println("failed to read file: " + filename)
 	}
 }
