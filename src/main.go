@@ -1,9 +1,7 @@
 package main
 
 import (
-	"bufio"
-	"gat/src/reader"
-	"io"
+	"gat/src/compressedfile"
 	"os"
 )
 
@@ -19,23 +17,11 @@ func main() {
 			continue
 		}
 
-		file, err := os.Open(filename)
+		fileHandler, err := compressedfile.NewHandler(filename)
 		if err != nil {
+			println("failed to open or read file: " + filename)
 			continue
 		}
-		defer file.Close()
-		bufferReader := bufio.NewReader(file)
-
-		fileType, err := reader.GetFileType(bufferReader)
-		if err != nil {
-			continue
-		}
-
-		switch fileType {
-		case "gzip":
-			_ = reader.ReadGz(bufferReader, os.Stdout)
-		default:
-			_, _ = io.Copy(os.Stdout, bufferReader)
-		}
+		fileHandler.CopyTo(os.Stdout)
 	}
 }
