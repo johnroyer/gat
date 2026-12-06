@@ -23,7 +23,7 @@ func NewHandler(reader io.Reader) (CompressedFileReader, error) {
 type compressedFileHandler interface {
 	CompressedFileReader
 	getHeader() []byte
-	withReader(buffReader *bufio.Reader) compressedFileHandler
+	withReader(reader io.Reader) compressedFileHandler
 }
 
 type fileHeader struct {
@@ -37,7 +37,7 @@ func (handler fileHeader) getHeader() []byte {
 // Gzip compressedfile reader
 type gzipReader struct {
 	fileHeader
-	reader *bufio.Reader
+	reader io.Reader
 }
 
 func (r gzipReader) CopyTo(writer io.Writer) error {
@@ -60,15 +60,15 @@ func (r gzipReader) CopyTo(writer io.Writer) error {
 	}
 }
 
-func (r gzipReader) withReader(buffReader *bufio.Reader) compressedFileHandler {
-	r.reader = buffReader
+func (r gzipReader) withReader(reader io.Reader) compressedFileHandler {
+	r.reader = reader
 	return r
 }
 
 // if compressedfile type is unknow, use default reader
 type defaultFileReader struct {
 	fileHeader
-	reader *bufio.Reader
+	reader io.Reader
 }
 
 func (r defaultFileReader) CopyTo(writer io.Writer) error {
@@ -91,7 +91,7 @@ func (r defaultFileReader) CopyTo(writer io.Writer) error {
 	}
 }
 
-func (r defaultFileReader) withReader(buffReader *bufio.Reader) compressedFileHandler {
+func (r defaultFileReader) withReader(buffReader io.Reader) compressedFileHandler {
 	r.reader = buffReader
 	return r
 }
@@ -112,7 +112,7 @@ func detectFileType(reader io.Reader) (compressedFileHandler, error) {
 		}
 
 		if bytes.Equal(fileHeader, header) {
-			handler = handler.withReader(bufferReader)
+			handler = handler.withReader(reader)
 			return handler, nil
 		}
 	}
