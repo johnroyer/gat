@@ -41,7 +41,23 @@ type gzipReader struct {
 }
 
 func (r gzipReader) CopyTo(writer io.Writer) error {
-	return nil
+	buffer := make([]byte, 1024*1024)
+	for {
+		size, err := r.reader.Read(buffer)
+		if err == io.EOF {
+			return nil
+		}
+		if err != nil {
+			return err
+		}
+
+		if size > 0 {
+			_, err := writer.Write(buffer[:size])
+			if err != nil {
+				return err
+			}
+		}
+	}
 }
 
 func (r gzipReader) withReader(buffReader *bufio.Reader) compressedFileHandler {
@@ -56,7 +72,23 @@ type defaultFileReader struct {
 }
 
 func (defaultFileReader) CopyTo(writer io.Writer) error {
-	return nil
+	buffer := make([]byte, 1024*1024)
+	for {
+		size, err := r.reader.Read(buffer)
+		if err == io.EOF {
+			return nil
+		}
+		if err != nil {
+			return err
+		}
+
+		if size > 0 {
+			_, err := writer.Write(buffer[:size])
+			if err != nil {
+				return err
+			}
+		}
+	}
 }
 
 func (r defaultFileReader) withReader(buffReader *bufio.Reader) compressedFileHandler {
