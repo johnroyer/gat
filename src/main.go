@@ -28,8 +28,8 @@ func printFile(filename string) {
 	}
 	defer file.Close()
 
-	fileHandler, err := compressedfile.NewHandler(file)
-	if err != nil {
+	fileHandler, typeCheckError := compressedfile.NewHandler(file)
+	if typeCheckError != nil {
 		println("failed to read file: " + filename)
 	}
 	if fileHandler == nil {
