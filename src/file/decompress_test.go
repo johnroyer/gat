@@ -7,14 +7,14 @@ func TestFileTypeDetecterWithPlainText(t *testing.T) {
 
 	fileHandler, err := detectFileType(targetFile)
 	if err != nil {
-		t.Errorf("Error detecting plain text: %v", err)
+		t.Error("Error detecting plain text: %v", err)
 	}
 
 	switch fileHandler.(type) {
 	case DefaultFileReader:
 		return
 	default:
-		t.Errorf("Expecting DefaultFileReader but got %T", fileHandler)
+		t.Error("Expecting DefaultFileReader but got %T", fileHandler)
 	}
 }
 
@@ -23,13 +23,13 @@ func TestFileTypeDetecterWithGzip(t *testing.T) {
 
 	fileHandler, err := detectFileType(targetFile)
 	if err != nil {
-		t.Errorf("Error detecting plain text: %v", err)
+		t.Error("Error detecting plain text: %v", err)
 	}
 
 	switch fileHandler.(type) {
 	case GzipReader:
 		return
 	default:
-		t.Errorf("Expecting GzipReader but got %T", fileHandler)
+		t.Error("Expecting GzipReader but got %T", fileHandler)
 	}
 }
