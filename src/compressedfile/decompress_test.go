@@ -63,3 +63,20 @@ func TestReadContentFromPlainText(t *testing.T) {
 		t.Errorf("Expecting content \"hello\" but got %s", outputData.String())
 	}
 }
+
+func TestReadFromEmptyFile(t *testing.T) {
+	targetFile := "testdata/empty.bin"
+
+	file, err := os.Open(targetFile)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	var outputData bytes.Buffer
+	fileHandler, _ := NewHandler(file)
+	fileHandler.CopyTo(&outputData)
+
+	if outputData.Len() != 0 {
+		t.Errorf("Expecting 0 bytes from reading empty file but got %d", outputData.Len())
+	}
+}
