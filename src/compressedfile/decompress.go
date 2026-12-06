@@ -1,4 +1,4 @@
-package file
+package compressedfile
 
 import (
 	"bufio"
@@ -7,7 +7,7 @@ import (
 	"os"
 )
 
-// public file reader interface
+// public compressedfile reader interface
 
 type CompressedFileReader interface {
 	CopyTo(writer io.Writer) error
@@ -34,7 +34,7 @@ func (handler fileHeader) getHeader() []byte {
 	return handler.header
 }
 
-// Gzip file reader
+// Gzip compressedfile reader
 type GzipReader struct {
 	fileHeader
 }
@@ -43,7 +43,7 @@ func (GzipReader) CopyTo(writer io.Writer) error {
 	return nil
 }
 
-// if file type is unknow, use default reader
+// if compressedfile type is unknow, use default reader
 type DefaultFileReader struct {
 	fileHeader
 }
