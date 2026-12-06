@@ -4,6 +4,8 @@ import (
 	"bufio"
 	"bytes"
 	"io"
+
+	"github.com/klauspost/compress/gzip"
 )
 
 // public compressedfile reader interface
@@ -41,27 +43,16 @@ type gzipReader struct {
 }
 
 func (r gzipReader) CopyTo(writer io.Writer) error {
-	buffer := make([]byte, 1024*1024)
-	for {
-		size, err := r.reader.Read(buffer)
-		if err == io.EOF {
-			return nil
-		}
-		if err != nil {
-			return err
-		}
-
-		if size > 0 {
-			_, err := writer.Write(buffer[:size])
-			if err != nil {
-				return err
-			}
-		}
-	}
+	_, err := io.Copy(writer, r.reader)
+	return err
 }
 
 func (r gzipReader) withReader(reader io.Reader) compressedFileHandler {
-	r.reader = reader
+	gzipReader, err := gzip.NewReader(reader)
+	if err != nil {
+		panic(err)
+	}
+	r.reader = gzipReader
 	return r
 }
 
