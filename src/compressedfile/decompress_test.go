@@ -11,7 +11,7 @@ func TestFileTypeDetecterWithPlainText(t *testing.T) {
 	}
 
 	switch fileHandler.(type) {
-	case DefaultFileReader:
+	case defaultFileReader:
 		return
 	default:
 		t.Error("Expecting DefaultFileReader but got %T", fileHandler)
@@ -27,7 +27,7 @@ func TestFileTypeDetecterWithGzip(t *testing.T) {
 	}
 
 	switch fileHandler.(type) {
-	case GzipReader:
+	case gzipReader:
 		return
 	default:
 		t.Error("Expecting GzipReader but got %T", fileHandler)
