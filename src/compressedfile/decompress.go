@@ -103,7 +103,7 @@ func detectFileType(reader io.Reader) (compressedFileHandler, error) {
 		}
 
 		if bytes.Equal(fileHeader, header) {
-			handler = handler.withReader(reader)
+			handler = handler.withReader(bufferReader)
 			return handler, nil
 		}
 	}
