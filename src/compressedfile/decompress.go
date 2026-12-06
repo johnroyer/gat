@@ -3,6 +3,7 @@ package compressedfile
 import (
 	"bufio"
 	"bytes"
+	"errors"
 	"io"
 
 	"github.com/klauspost/compress/gzip"
@@ -96,13 +97,23 @@ var availableReaders = []compressedFileHandler{
 func detectFileType(reader io.Reader) (compressedFileHandler, error) {
 	bufferReader := bufio.NewReader(reader)
 	for _, handler := range availableReaders {
-		header := handler.getHeader()
-		fileHeader, err := bufferReader.Peek(len(header))
+		supportedHeader := handler.getHeader()
+		if supportedHeader == nil {
+			// default handler
+			return handler.withReader(bufferReader), nil
+		}
+
+		header, err := bufferReader.Peek(len(supportedHeader))
+		if errors.Is(err, io.EOF) {
+			// empty file
+			defaultFileHandler := defaultFileReader{fileHeader{header: nil}, bufferReader}
+			return defaultFileHandler, nil
+		}
 		if err != nil {
 			return nil, err
 		}
 
-		if bytes.Equal(fileHeader, header) {
+		if bytes.Equal(header, supportedHeader) {
 			handler = handler.withReader(bufferReader)
 			return handler, nil
 		}
