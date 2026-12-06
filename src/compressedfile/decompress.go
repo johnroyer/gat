@@ -24,6 +24,7 @@ func NewHandler(filename string) (CompressedFileReader, error) {
 type compressedFileHandler interface {
 	CompressedFileReader
 	getHeader() []byte
+	withReader(buffReader *bufio.Reader) compressedFileHandler
 }
 
 type fileHeader struct {
@@ -40,8 +41,13 @@ type gzipReader struct {
 	reader *bufio.Reader
 }
 
-func (gzipReader) CopyTo(writer io.Writer) error {
+func (r gzipReader) CopyTo(writer io.Writer) error {
 	return nil
+}
+
+func (r gzipReader) withReader(buffReader *bufio.Reader) compressedFileHandler {
+	r.reader = buffReader
+	return r
 }
 
 // if compressedfile type is unknow, use default reader
@@ -52,6 +58,11 @@ type defaultFileReader struct {
 
 func (defaultFileReader) CopyTo(writer io.Writer) error {
 	return nil
+}
+
+func (r defaultFileReader) withReader(buffReader *bufio.Reader) compressedFileHandler {
+	r.reader = buffReader
+	return r
 }
 
 // available decompressors
