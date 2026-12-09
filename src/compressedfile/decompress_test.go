@@ -36,7 +36,7 @@ func TestFileTypeDetecterWithGzip(t *testing.T) {
 	}
 	fileHandler, err := detectFileType(file)
 	if err != nil {
-		t.Errorf("Error detecting plain text: %v", err)
+		t.Errorf("Error detecting gzip text: %v", err)
 	}
 
 	switch fileHandler.(type) {
