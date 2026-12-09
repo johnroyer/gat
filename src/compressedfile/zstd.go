@@ -3,7 +3,7 @@ package compressedfile
 import (
 	"io"
 
-	"github.com/klauspost/compress/gzip"
+	"github.com/klauspost/compress/zstd"
 )
 
 type zstdReader struct {
@@ -17,10 +17,10 @@ func (r zstdReader) CopyTo(writer io.Writer) error {
 }
 
 func (r zstdReader) withReader(reader io.Reader) compressedFileHandler {
-	gzipReader, err := gzip.NewReader(reader)
+	zstdReader, err := zstd.NewReader(reader)
 	if err != nil {
 		panic(err)
 	}
-	r.reader = gzipReader
+	r.reader = zstdReader
 	return r
 }
