@@ -67,6 +67,26 @@ func TestFileTypeDetectWithBzip2(t *testing.T) {
 	}
 }
 
+func TestFileTypeDetectWithZstd(t *testing.T) {
+	targetFile := "testdata/zipped.zst"
+
+	file, err := os.Open(targetFile)
+	if err != nil {
+		t.Fatal(err)
+	}
+	fileHandler, err := detectFileType(file)
+	if err != nil {
+		t.Errorf("Error detecting zstd text: %v", err)
+	}
+
+	switch fileHandler.(type) {
+	case zstdReader:
+		return
+	default:
+		t.Errorf("Expecting ZstdReader but got %T", fileHandler)
+	}
+}
+
 func TestReadFromEmptyFile(t *testing.T) {
 	targetFile := "testdata/empty.bin"
 
