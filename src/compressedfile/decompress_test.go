@@ -47,6 +47,26 @@ func TestFileTypeDetecterWithGzip(t *testing.T) {
 	}
 }
 
+func TestFileTypeDetectWithBzip2(t *testing.T) {
+	targetFile := "testdata/zipped.bz2"
+
+	file, err := os.Open(targetFile)
+	if err != nil {
+		t.Fatal(err)
+	}
+	fileHandler, err := detectFileType(file)
+	if err != nil {
+		t.Errorf("Error detecting bzip2 text: %v", err)
+	}
+
+	switch fileHandler.(type) {
+	case bzip2Reader:
+		return
+	default:
+		t.Errorf("Expecting Bzip2Reader but got %T", fileHandler)
+	}
+}
+
 func TestReadFromEmptyFile(t *testing.T) {
 	targetFile := "testdata/empty.bin"
 
