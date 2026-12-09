@@ -38,6 +38,7 @@ func (handler fileHeader) getHeader() []byte {
 // available decompressors
 var availableReaders = []compressedFileHandler{
 	gzipReader{fileHeader{header: []byte{0x1f, 0x8b}}, nil},
+	bzip2Reader{fileHeader{header: []byte{0x42, 0x5a, 0x68}}, nil},
 	defaultFileReader{fileHeader{header: nil}, nil},
 }
 
