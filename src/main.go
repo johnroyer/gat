@@ -12,35 +12,44 @@ func main() {
 `)
 	}
 
+	hasFailed := false
+
 	for i, filename := range os.Args {
 		if i == 0 {
 			continue
 		}
 
-		printFile(filename)
+		err := printFile(filename)
+		if err != nil {
+			hasFailed = true
+		}
+	}
+
+	if hasFailed == true {
+		os.Exit(1)
 	}
 }
 
-func printFile(filename string) {
+func printFile(filename string) error {
 	file, err := os.Open(filename)
 	if err != nil {
 		println("failed ot open file:" + filename)
-		return
+		return err
 	}
 	defer file.Close()
 
 	fileHandler, typeCheckError := compressedfile.NewHandler(file)
 	if typeCheckError != nil {
 		println("failed to read file: " + filename)
-		return
+		return err
 	}
 	if fileHandler == nil {
 		println("failed to read file: " + filename)
-		return
+		return err
 	}
 	err = fileHandler.CopyTo(os.Stdout)
 	if err != nil {
 		println("failed to read file: " + filename)
-		return
+		return err
 	}
 }
