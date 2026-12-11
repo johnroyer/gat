@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"gat/src/compressedfile"
 	"os"
 )
@@ -41,12 +42,13 @@ func printFile(filename string) error {
 	fileHandler, typeCheckError := compressedfile.NewHandler(file)
 	if typeCheckError != nil {
 		println("failed to read file: " + filename)
-		return err
+		return typeCheckError
 	}
 	if fileHandler == nil {
 		println("failed to read file: " + filename)
-		return err
+		return errors.New("failed to detect file type")
 	}
+
 	err = fileHandler.CopyTo(os.Stdout)
 	if err != nil {
 		println("failed to read file: " + filename)
