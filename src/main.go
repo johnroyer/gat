@@ -34,7 +34,7 @@ func main() {
 func printFile(filename string) error {
 	file, err := os.Open(filename)
 	if err != nil {
-		println("failed ot open file:" + filename)
+		println("failed to open file:" + filename)
 		return err
 	}
 	defer file.Close()
