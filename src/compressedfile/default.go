@@ -27,7 +27,7 @@ func (r defaultFileReader) CopyTo(writer io.Writer) error {
 	}
 }
 
-func (r defaultFileReader) withReader(buffReader io.Reader) compressedFileHandler {
+func (r defaultFileReader) withReader(buffReader io.Reader) (compressedFileHandler, error) {
 	r.reader = buffReader
-	return r
+	return r, nil
 }

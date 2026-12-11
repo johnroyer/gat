@@ -16,11 +16,11 @@ func (r gzipReader) CopyTo(writer io.Writer) error {
 	return err
 }
 
-func (r gzipReader) withReader(reader io.Reader) compressedFileHandler {
+func (r gzipReader) withReader(reader io.Reader) (compressedFileHandler, error) {
 	gzipReader, err := gzip.NewReader(reader)
 	if err != nil {
-		panic(err)
+		return nil, err
 	}
 	r.reader = gzipReader
-	return r
+	return r, nil
 }

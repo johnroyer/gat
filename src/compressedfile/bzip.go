@@ -16,9 +16,9 @@ func (r bzip2Reader) CopyTo(writer io.Writer) error {
 	return err
 }
 
-func (r bzip2Reader) withReader(reader io.Reader) compressedFileHandler {
+func (r bzip2Reader) withReader(reader io.Reader) (compressedFileHandler, error) {
 	bzip2Reader := bzip2.NewReader(reader)
 
 	r.reader = bzip2Reader
-	return r
+	return r, nil
 }

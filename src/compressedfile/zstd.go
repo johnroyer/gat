@@ -16,11 +16,11 @@ func (r zstdReader) CopyTo(writer io.Writer) error {
 	return err
 }
 
-func (r zstdReader) withReader(reader io.Reader) compressedFileHandler {
+func (r zstdReader) withReader(reader io.Reader) (compressedFileHandler, error) {
 	zstdReader, err := zstd.NewReader(reader)
 	if err != nil {
-		panic(err)
+		return nil, err
 	}
 	r.reader = zstdReader
-	return r
+	return r, nil
 }
