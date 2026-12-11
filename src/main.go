@@ -52,4 +52,6 @@ func printFile(filename string) error {
 		println("failed to read file: " + filename)
 		return err
 	}
+
+	return nil
 }
