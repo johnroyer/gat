@@ -24,7 +24,7 @@ func NewHandler(reader io.Reader) (CompressedFileReader, error) {
 type compressedFileHandler interface {
 	CompressedFileReader
 	getHeader() []byte
-	withReader(reader io.Reader) compressedFileHandler
+	withReader(reader io.Reader) (compressedFileHandler, error)
 }
 
 type fileHeader struct {
