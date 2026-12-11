@@ -8,19 +8,20 @@ import (
 
 type zstdReader struct {
 	fileHeader
-	reader io.Reader
+	decoder *zstd.Decoder
 }
 
 func (r zstdReader) CopyTo(writer io.Writer) error {
-	_, err := io.Copy(writer, r.reader)
+	defer r.decoder.Close()
+	_, err := io.Copy(writer, r.decoder)
 	return err
 }
 
 func (r zstdReader) withReader(reader io.Reader) (compressedFileHandler, error) {
-	zstdReader, err := zstd.NewReader(reader)
+	decoder, err := zstd.NewReader(reader)
 	if err != nil {
 		return nil, err
 	}
-	r.reader = zstdReader
+	r.decoder = decoder
 	return r, nil
 }
