@@ -2,8 +2,9 @@ package main
 
 import (
 	"errors"
-	"gat/internal/compressedfile"
 	"os"
+
+	"github.com/johnroyer/gat/internal/compressedfile"
 )
 
 func main() {

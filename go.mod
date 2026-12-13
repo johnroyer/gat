@@ -1,4 +1,4 @@
-module gat
+module github.com/johnroyer/gat
 
 go 1.27.4
 
