@@ -2,7 +2,7 @@ package main
 
 import (
 	"errors"
-	"gat/src/compressedfile"
+	"gat/internal/compressedfile"
 	"os"
 )
 
