@@ -2,6 +2,7 @@ package main
 
 import (
 	"errors"
+	"fmt"
 	"os"
 
 	"github.com/johnroyer/gat/internal/compressedfile"
@@ -52,7 +53,7 @@ func printFile(filename string) error {
 
 	err = fileHandler.CopyTo(os.Stdout)
 	if err != nil {
-		println("failed to read file: " + filename)
+		fmt.Fprintf(os.Stderr, "failed to read file: %s", err.Error())
 		return err
 	}
 
