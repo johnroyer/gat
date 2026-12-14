@@ -24,33 +24,51 @@ func NewHandler(reader io.Reader) (CompressedFileReader, error) {
 type compressedFileHandler interface {
 	CompressedFileReader
 	getHeader() []byte
+	getMinimumFileSize() int
 	withReader(reader io.Reader) (compressedFileHandler, error)
 }
 
 type compressedFile struct {
 	header          []byte
+	minimumFileSize int // in bytes
 }
 
 func (handler compressedFile) getHeader() []byte {
 	return handler.header
 }
 
+func (handler compressedFile) getMinimumFileSize() int {
+	return handler.minimumFileSize
+}
+
 // available decompressors
 var availableReaders = []compressedFileHandler{
 	gzipReader{
-		compressedFile{header: []byte{0x1f, 0x8b}},
+		compressedFile{
+			header:          []byte{0x1f, 0x8b},
+			minimumFileSize: 30, // `gzip -n`
+		},
 		nil,
 	},
 	bzip2Reader{
-		compressedFile{header: []byte{0x42, 0x5a, 0x68}},
+		compressedFile{
+			header:          []byte{0x42, 0x5a, 0x68},
+			minimumFileSize: 14,
+		},
 		nil,
 	},
 	zstdReader{
-		compressedFile{header: []byte{0x28, 0xb5, 0x2f, 0xfd}},
+		compressedFile{
+			header:          []byte{0x28, 0xb5, 0x2f, 0xfd},
+			minimumFileSize: 9, // `zstd --no-check`
+		},
 		nil,
 	},
 	defaultFileReader{
-		compressedFile{header: nil},
+		compressedFile{
+			header:          nil,
+			minimumFileSize: 0,
+		},
 		nil,
 	},
 }
