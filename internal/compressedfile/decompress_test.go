@@ -46,6 +46,43 @@ func TestFileTypeDetecterWithPlainText(t *testing.T) {
 	}
 }
 
+func TestFileTypeDetecterWithGzipHeaderOnly(t *testing.T) {
+	file, err := os.Open("testdata/gzipHeaderOnly.bin")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer file.Close()
+
+	handler, err := detectFileType(file)
+	if err != nil {
+		t.Errorf("Error detecting file with only gzip header")
+		return
+	}
+
+	switch handler.(type) {
+	case defaultFileReader:
+		return
+	default:
+		t.Errorf("Expecteing DefaultHandler but got %T", handler)
+	}
+}
+
+func TestFileTypeDetecterWithGzipHeader(t *testing.T) {
+	file, err := os.Open("testdata/gzipHeader.bin")
+	if err != nil {
+		t.Error(err)
+	}
+	defer file.Close()
+
+	// TODO: not a gzip file, detected as gzip if check header byte only
+	handler, err := detectFileType(file)
+	if err != nil {
+		return
+	} else {
+		t.Errorf("Expected GzipHandler but got %T", handler)
+	}
+}
+
 func TestFileTypeDetecterWithGzip(t *testing.T) {
 	targetFile := "testdata/zipped.gz"
 
