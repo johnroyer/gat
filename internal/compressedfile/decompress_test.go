@@ -103,6 +103,46 @@ func TestFileTypeDetecterWithGzip(t *testing.T) {
 	}
 }
 
+func TestFileTypeDetecingWithBzip2HeaderOnly(t *testing.T) {
+	file, err := os.Open("testdata/bzip2HeaderOnly.bin")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	handler, err := detectFileType(file)
+	if err != nil {
+		t.Error("Error detecing bzip2 header only file", err)
+	}
+
+	// file size is too small to be a bzip2 file
+	switch handler.(type) {
+	case defaultFileReader:
+		return
+	default:
+		t.Errorf("Expecting BzipReader but got %T", handler)
+	}
+}
+
+func TestFileTypeDetectingWithBzip2Header(t *testing.T) {
+	file, err := os.Open("testdata/bzip2Header.bin")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// TODO: header match bzip2, but not a bzip2 compressed file
+	handler, err := detectFileType(file)
+	if err != nil {
+		t.Error("Error detecing file with bzip2 header", err)
+	}
+
+	switch handler.(type) {
+	case bzip2Reader:
+		return
+	default:
+		t.Errorf("Expecting Bzip2Reader but got %T", handler)
+	}
+}
+
 func TestFileTypeDetectWithBzip2(t *testing.T) {
 	targetFile := "testdata/zipped.bz2"
 
