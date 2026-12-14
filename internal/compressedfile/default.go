@@ -3,7 +3,7 @@ package compressedfile
 import "io"
 
 type defaultFileReader struct {
-	fileHeader
+	compressedFile
 	reader io.Reader
 }
 

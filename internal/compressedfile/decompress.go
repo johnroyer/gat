@@ -24,60 +24,84 @@ func NewHandler(reader io.Reader) (CompressedFileReader, error) {
 type compressedFileHandler interface {
 	CompressedFileReader
 	getHeader() []byte
+	getMinimumFileSize() int
 	withReader(reader io.Reader) (compressedFileHandler, error)
 }
 
-type fileHeader struct {
-	header []byte
+type compressedFile struct {
+	header          []byte
+	minimumFileSize int // in bytes
 }
 
-func (handler fileHeader) getHeader() []byte {
+func (handler compressedFile) getHeader() []byte {
 	return handler.header
+}
+
+func (handler compressedFile) getMinimumFileSize() int {
+	return handler.minimumFileSize
 }
 
 // available decompressors
 var availableReaders = []compressedFileHandler{
 	gzipReader{
-		fileHeader{header: []byte{0x1f, 0x8b}},
+		compressedFile{
+			header:          []byte{0x1f, 0x8b},
+			minimumFileSize: 30, // `gzip -n`
+		},
 		nil,
 	},
 	bzip2Reader{
-		fileHeader{header: []byte{0x42, 0x5a, 0x68}},
+		compressedFile{
+			header:          []byte{0x42, 0x5a, 0x68},
+			minimumFileSize: 14,
+		},
 		nil,
 	},
 	zstdReader{
-		fileHeader{header: []byte{0x28, 0xb5, 0x2f, 0xfd}},
+		compressedFile{
+			header:          []byte{0x28, 0xb5, 0x2f, 0xfd},
+			minimumFileSize: 9, // `zstd --no-check`
+		},
 		nil,
 	},
 	defaultFileReader{
-		fileHeader{header: nil},
+		compressedFile{
+			header:          nil,
+			minimumFileSize: 0,
+		},
 		nil,
 	},
 }
 
 func detectFileType(reader io.Reader) (compressedFileHandler, error) {
 	bufferReader := bufio.NewReader(reader)
-	for _, handler := range availableReaders {
-		supportedHeader := handler.getHeader()
-		if supportedHeader == nil {
-			// default handler
-			return handler.withReader(bufferReader)
-		}
+	read, err := bufferReader.Peek(32)
 
-		header, err := bufferReader.Peek(len(supportedHeader))
-		if errors.Is(err, io.EOF) {
+	if err == nil || errors.Is(err, io.EOF) {
+		if len(read) == 0 {
 			// empty file
-			defaultFileHandler := defaultFileReader{fileHeader{header: nil}, bufferReader}
+			defaultFileHandler := defaultFileReader{compressedFile{header: nil}, bufferReader}
 			return defaultFileHandler, nil
 		}
-		if err != nil {
-			return nil, err
-		}
 
-		if bytes.Equal(header, supportedHeader) {
-			return handler.withReader(bufferReader)
+		if len(read) > 0 {
+			for _, handler := range availableReaders {
+				if len(read) < handler.getMinimumFileSize() {
+					// file is too small to be a compressed file
+					continue
+				}
+
+				header := handler.getHeader()
+				if header == nil {
+					return handler.withReader(bufferReader)
+				}
+
+				if bytes.HasPrefix(read, header) == true {
+					return handler.withReader(bufferReader)
+				}
+			}
 		}
 	}
 
-	return defaultFileReader{}, nil
+	return nil, err
 }
