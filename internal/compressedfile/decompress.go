@@ -82,7 +82,7 @@ func detectFileType(reader io.Reader) (compressedFileHandler, error) {
 			return handler.withReader(bufferReader)
 		}
 
-		header, err := bufferReader.Peek(len(supportedHeader))
+		header, err := bufferReader.Peek(32)
 		if errors.Is(err, io.EOF) {
 			// empty file
 			defaultFileHandler := defaultFileReader{compressedFile{header: nil}, bufferReader}
