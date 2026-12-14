@@ -88,7 +88,7 @@ func TestFileTypeDetectWithZstd(t *testing.T) {
 }
 
 func TestReadFromEmptyFile(t *testing.T) {
-	targetFile := "testdata/empty.bin"
+	targetFile := "testdata/empty"
 
 	file, err := os.Open(targetFile)
 	if err != nil {
