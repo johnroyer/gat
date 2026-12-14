@@ -6,6 +6,25 @@ import (
 	"testing"
 )
 
+func TestDetecingEmptyFile(t *testing.T) {
+	file, err := os.Open("testdata/empty")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	handler, err := detectFileType(file)
+	if err != nil {
+		t.Error(err)
+	}
+
+	switch handler.(type) {
+	case defaultFileReader:
+		return
+	default:
+		t.Errorf("Expecting DefaultFileReader but got %T", handler)
+	}
+}
+
 func TestFileTypeDetecterWithPlainText(t *testing.T) {
 	targetFile := "testdata/plain.txt"
 
