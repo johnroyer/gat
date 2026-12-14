@@ -96,7 +96,7 @@ func detectFileType(reader io.Reader) (compressedFileHandler, error) {
 					return handler.withReader(bufferReader)
 				}
 
-				if bytes.Equal(read[0:len(header)+1], header) {
+				if bytes.HasPrefix(read, header) == true {
 					return handler.withReader(bufferReader)
 				}
 			}
