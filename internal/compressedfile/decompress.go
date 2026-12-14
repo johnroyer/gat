@@ -75,39 +75,33 @@ var availableReaders = []compressedFileHandler{
 
 func detectFileType(reader io.Reader) (compressedFileHandler, error) {
 	bufferReader := bufio.NewReader(reader)
+	read, err := bufferReader.Peek(32)
 
-	for _, handler := range availableReaders {
-		supportedHeader := handler.getHeader()
-		if supportedHeader == nil {
-			// default handler
-			return handler.withReader(bufferReader)
+	if err == nil || errors.Is(err, io.EOF) {
+		if len(read) == 0 {
+			// empty file
+			defaultFileHandler := defaultFileReader{compressedFile{header: nil}, bufferReader}
+			return defaultFileHandler, nil
 		}
 
-		read, err := bufferReader.Peek(32)
-		if errors.Is(err, io.EOF) {
-			if len(read) == 0 {
-				// empty file
-				defaultFileHandler := defaultFileReader{compressedFile{header: nil}, bufferReader}
-				return defaultFileHandler, nil
-			}
-
-			if len(read) > 0 {
+		if len(read) > 0 {
+			for _, handler := range availableReaders {
 				if len(read) < handler.getMinimumFileSize() {
 					// file is too small to be a compressed file
 					continue
 				}
 
-				// check file header
-				if bytes.Equal(read, supportedHeader) {
+				header := handler.getHeader()
+				if header == nil {
+					return handler.withReader(bufferReader)
+				}
+
+				if bytes.Equal(read[0:len(header)+1], header) {
 					return handler.withReader(bufferReader)
 				}
 			}
 		}
-
-		if err != nil {
-			return nil, err
-		}
 	}
 
-	return defaultFileReader{}, nil
+	return nil, err
 }
