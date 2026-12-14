@@ -103,5 +103,5 @@ func detectFileType(reader io.Reader) (compressedFileHandler, error) {
 		}
 	}
 
-	return nil, err
+	return defaultFileReader{}.withReader(bufferReader)
 }
