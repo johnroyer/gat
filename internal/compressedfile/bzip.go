@@ -7,7 +7,7 @@ import (
 )
 
 type bzip2Reader struct {
-	fileHeader
+	compressedFile
 	reader io.Reader
 }
 

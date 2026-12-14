@@ -7,7 +7,7 @@ import (
 )
 
 type zstdReader struct {
-	fileHeader
+	compressedFile
 	decoder *zstd.Decoder
 }
 

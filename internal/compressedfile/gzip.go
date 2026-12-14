@@ -7,7 +7,7 @@ import (
 )
 
 type gzipReader struct {
-	fileHeader
+	compressedFile
 	reader io.Reader
 }
 

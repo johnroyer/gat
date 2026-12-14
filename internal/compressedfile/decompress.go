@@ -27,30 +27,30 @@ type compressedFileHandler interface {
 	withReader(reader io.Reader) (compressedFileHandler, error)
 }
 
-type fileHeader struct {
-	header []byte
+type compressedFile struct {
+	header          []byte
 }
 
-func (handler fileHeader) getHeader() []byte {
+func (handler compressedFile) getHeader() []byte {
 	return handler.header
 }
 
 // available decompressors
 var availableReaders = []compressedFileHandler{
 	gzipReader{
-		fileHeader{header: []byte{0x1f, 0x8b}},
+		compressedFile{header: []byte{0x1f, 0x8b}},
 		nil,
 	},
 	bzip2Reader{
-		fileHeader{header: []byte{0x42, 0x5a, 0x68}},
+		compressedFile{header: []byte{0x42, 0x5a, 0x68}},
 		nil,
 	},
 	zstdReader{
-		fileHeader{header: []byte{0x28, 0xb5, 0x2f, 0xfd}},
+		compressedFile{header: []byte{0x28, 0xb5, 0x2f, 0xfd}},
 		nil,
 	},
 	defaultFileReader{
-		fileHeader{header: nil},
+		compressedFile{header: nil},
 		nil,
 	},
 }
@@ -67,7 +67,7 @@ func detectFileType(reader io.Reader) (compressedFileHandler, error) {
 		header, err := bufferReader.Peek(len(supportedHeader))
 		if errors.Is(err, io.EOF) {
 			// empty file
-			defaultFileHandler := defaultFileReader{fileHeader{header: nil}, bufferReader}
+			defaultFileHandler := defaultFileReader{compressedFile{header: nil}, bufferReader}
 			return defaultFileHandler, nil
 		}
 		if err != nil {
