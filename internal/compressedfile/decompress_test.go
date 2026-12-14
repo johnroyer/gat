@@ -162,6 +162,46 @@ func TestFileTypeDetectWithBzip2(t *testing.T) {
 	}
 }
 
+func TestFileTypeDetectingWithZstdHeaderOnly(t *testing.T) {
+	file, err := os.Open("testdata/zstdHeaderOnly.bin")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	handler, err := detectFileType(file)
+	if err != nil {
+		t.Error("Error detecting zstd header only file: ", err)
+	}
+
+	// file is too small to be a zstd compressed file
+	switch handler.(type) {
+	case defaultFileReader:
+		return
+	default:
+		t.Errorf("Expecting DefaultReader but got %T", err)
+	}
+}
+
+func TestFileTypeDetectingWithZstdHeader(t *testing.T) {
+	file, err := os.Open("testdata/zstdHeader.bin")
+	if err != nil {
+		t.Error(err)
+	}
+
+	handler, err := detectFileType(file)
+	if err != nil {
+		t.Error("Error detecting file with zstd header: ", err)
+	}
+
+	// TODO: header matched, but not a zstd compressed file
+	switch handler.(type) {
+	case zstdReader:
+		return
+	default:
+		t.Errorf("Expecting zstdReader but got %T", handler)
+	}
+}
+
 func TestFileTypeDetectWithZstd(t *testing.T) {
 	targetFile := "testdata/zipped.zst"
 
