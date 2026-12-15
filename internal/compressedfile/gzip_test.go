@@ -19,6 +19,10 @@ func TestReadFromEmptyFile(t *testing.T) {
 	if err != nil {
 		t.Error("There should no error while gunzip from empty file, but error occurs: " + err.Error())
 	}
+
+	if outputData.Len() != 0 {
+		t.Error("There should be no data gunzip from empty file")
+	}
 }
 
 func TestReadFromGzipHeadaerOnlyFile(t *testing.T) {
