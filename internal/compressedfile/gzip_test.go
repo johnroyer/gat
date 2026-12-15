@@ -66,6 +66,24 @@ func TestReadFromGzipHeaderWithWrongContent(t *testing.T) {
 	}
 }
 
+func TestReadFromGzipFileWithNoContent(t *testing.T) {
+	file, err := os.Open("testdata/empty.gz")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	var outputData bytes.Buffer
+	fileHandler, _ := NewHandler(file)
+	err = fileHandler.CopyTo(&outputData)
+	if err != nil {
+		t.Errorf("There should no error reading from empty gzip file, but got: %s", err.Error())
+	}
+
+	if outputData.Len() > 0 {
+		t.Errorf("Expecting empty outputm but got %d bytes", outputData.Len())
+	}
+}
+
 func TestReadContentFromGzipFile(t *testing.T) {
 	file, err := os.Open("testdata/zipped.gz")
 	if err != nil {
