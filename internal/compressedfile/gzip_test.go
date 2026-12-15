@@ -46,6 +46,26 @@ func TestReadFromGzipHeadaerOnlyFile(t *testing.T) {
 	}
 }
 
+func TestReadFromGzipHeaderWithWrongContent(t *testing.T) {
+	file, err := os.Open("testdata/gzipHeader.bin")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer file.Close()
+
+	// gzip header is parsed while creating the handler, so the error may occur here
+	fileHandler, err := NewHandler(file)
+	if err != nil {
+		return
+	}
+
+	var outputData bytes.Buffer
+	err = fileHandler.CopyTo(&outputData)
+	if err == nil {
+		t.Error("Expecting error while gunzip from gzip file with wrong content, but no error occurs")
+	}
+}
+
 func TestReadContentFromGzip(t *testing.T) {
 	file, err := os.Open("testdata/zipped.gz")
 	if err != nil {
