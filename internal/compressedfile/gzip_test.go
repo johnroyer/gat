@@ -7,9 +7,7 @@ import (
 )
 
 func TestReadContentFromGzip(t *testing.T) {
-	targetFile := "testdata/zipped.gz"
-
-	file, err := os.Open(targetFile)
+	file, err := os.Open("testdata/zipped.gz")
 	if err != nil {
 		t.Fatal(err)
 	}
