@@ -66,7 +66,7 @@ func TestReadFromGzipHeaderWithWrongContent(t *testing.T) {
 	}
 }
 
-func TestReadContentFromGzip(t *testing.T) {
+func TestReadContentFromGzipFile(t *testing.T) {
 	file, err := os.Open("testdata/zipped.gz")
 	if err != nil {
 		t.Fatal(err)
