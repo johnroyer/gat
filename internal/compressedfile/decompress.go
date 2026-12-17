@@ -77,6 +77,11 @@ func detectFileType(reader io.Reader) (compressedFileHandler, error) {
 	bufferReader := bufio.NewReader(reader)
 	read, err := bufferReader.Peek(32)
 
+	if err != nil && !errors.Is(err, io.EOF) {
+		// not a file, and other unexpected error
+		return nil, err
+	}
+
 	if err == nil || errors.Is(err, io.EOF) {
 		if len(read) == 0 {
 			// empty file
