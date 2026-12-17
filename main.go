@@ -53,7 +53,7 @@ func printFile(filename string) error {
 
 	err = fileHandler.CopyTo(os.Stdout)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "failed to read file: %s", err.Error())
+		fmt.Fprintf(os.Stderr, "failed to read file: %s\n", err.Error())
 		return err
 	}
 
