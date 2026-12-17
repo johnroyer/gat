@@ -36,7 +36,7 @@ func main() {
 func printFile(filename string) error {
 	file, err := os.Open(filename)
 	if err != nil {
-		println("failed to open file:" + filename)
+		fmt.Fprintf(os.Stderr, "failed to open file: %s\n", filename)
 		return err
 	}
 	defer file.Close()
@@ -44,16 +44,18 @@ func printFile(filename string) error {
 	fileHandler, typeCheckError := compressedfile.NewHandler(file)
 	if typeCheckError != nil {
 		println("failed to read file: " + filename)
+		fmt.Fprintf(os.Stderr, "failed to read file: %s\n", filename)
 		return typeCheckError
 	}
 	if fileHandler == nil {
 		println("failed to read file: " + filename)
+		fmt.Fprintf(os.Stderr, "failed to read file: %s\n", filename)
 		return errors.New("failed to detect file type")
 	}
 
 	err = fileHandler.CopyTo(os.Stdout)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "failed to read file: %s\n", err.Error())
+		fmt.Fprintf(os.Stderr, "error occurs reading %s: %s\n", filename, err.Error())
 		return err
 	}
 
