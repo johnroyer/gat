@@ -24,7 +24,7 @@ func main() {
 		err := printFile(filename)
 		if err != nil {
 			hasFailed = true
-			fmt.Fprintf(os.Stderr, err.Error())
+			fmt.Fprintf(os.Stderr, "%s", err.Error())
 		}
 	}
 
