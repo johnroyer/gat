@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-func TestDetecingEmptyFile(t *testing.T) {
+func TestDetectingEmptyFile(t *testing.T) {
 	file, err := os.Open("testdata/empty")
 	if err != nil {
 		t.Fatal(err)
@@ -24,7 +24,7 @@ func TestDetecingEmptyFile(t *testing.T) {
 	}
 }
 
-func TestFileTypeDetecterWithPlainText(t *testing.T) {
+func TestFileTypeDetectorWithPlainText(t *testing.T) {
 	targetFile := "testdata/plain.txt"
 
 	file, err := os.Open(targetFile)
@@ -45,7 +45,7 @@ func TestFileTypeDetecterWithPlainText(t *testing.T) {
 	}
 }
 
-func TestFileTypeDetecterWithGzipHeaderOnly(t *testing.T) {
+func TestFileTypeDetectorWithGzipHeaderOnly(t *testing.T) {
 	file, err := os.Open("testdata/gzipHeaderOnly.bin")
 	if err != nil {
 		t.Fatal(err)
@@ -66,7 +66,7 @@ func TestFileTypeDetecterWithGzipHeaderOnly(t *testing.T) {
 	}
 }
 
-func TestFileTypeDetecterWithGzipHeader(t *testing.T) {
+func TestFileTypeDetectorWithGzipHeader(t *testing.T) {
 	file, err := os.Open("testdata/gzipHeader.bin")
 	if err != nil {
 		t.Fatal(err)
@@ -82,7 +82,7 @@ func TestFileTypeDetecterWithGzipHeader(t *testing.T) {
 	}
 }
 
-func TestFileTypeDetecterWithGzip(t *testing.T) {
+func TestFileTypeDetectorWithGzip(t *testing.T) {
 	targetFile := "testdata/zipped.gz"
 
 	file, err := os.Open(targetFile)
@@ -102,7 +102,7 @@ func TestFileTypeDetecterWithGzip(t *testing.T) {
 	}
 }
 
-func TestFileTypeDetecingWithBzip2HeaderOnly(t *testing.T) {
+func TestFileTypeDetectingWithBzip2HeaderOnly(t *testing.T) {
 	file, err := os.Open("testdata/bzip2HeaderOnly.bin")
 	if err != nil {
 		t.Fatal(err)
@@ -142,7 +142,7 @@ func TestFileTypeDetectingWithBzip2Header(t *testing.T) {
 	}
 }
 
-func TestFileTypeDetectWithBzip2(t *testing.T) {
+func TestFileTypeDetectingWithBzip2(t *testing.T) {
 	targetFile := "testdata/zipped.bz2"
 
 	file, err := os.Open(targetFile)
@@ -202,7 +202,7 @@ func TestFileTypeDetectingWithZstdHeader(t *testing.T) {
 	}
 }
 
-func TestFileTypeDetectWithZstd(t *testing.T) {
+func TestFileTypeDetectingWithZstd(t *testing.T) {
 	targetFile := "testdata/zipped.zst"
 
 	file, err := os.Open(targetFile)
