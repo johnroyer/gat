@@ -1,7 +1,6 @@
 package main
 
 import (
-	"errors"
 	"fmt"
 	"os"
 
@@ -25,6 +24,7 @@ func main() {
 		err := printFile(filename)
 		if err != nil {
 			hasFailed = true
+			fmt.Fprintf(os.Stderr, err.Error())
 		}
 	}
 
@@ -36,27 +36,22 @@ func main() {
 func printFile(filename string) error {
 	file, err := os.Open(filename)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "failed to open file: %s\n", filename)
-		return err
+		return fmt.Errorf("failed to open file: %s\n", filename)
 	}
 	defer file.Close()
 
 	fileHandler, typeCheckError := compressedfile.NewHandler(file)
 	if typeCheckError != nil {
-		println("failed to read file: " + filename)
-		fmt.Fprintf(os.Stderr, "failed to read file: %s\n", filename)
-		return typeCheckError
+		return fmt.Errorf("failed to read file: %s\n", filename)
 	}
 	if fileHandler == nil {
-		println("failed to read file: " + filename)
-		fmt.Fprintf(os.Stderr, "failed to read file: %s\n", filename)
-		return errors.New("failed to detect file type")
+		return fmt.Errorf("failed to read file: %s\n", filename)
+
 	}
 
 	err = fileHandler.CopyTo(os.Stdout)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "error occurs reading %s: %s\n", filename, err.Error())
-		return err
+		return fmt.Errorf("error occurs reading %s: %s\n", filename, err.Error())
 	}
 
 	return nil
