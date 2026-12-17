@@ -178,7 +178,7 @@ func TestFileTypeDetectingWithZstdHeaderOnly(t *testing.T) {
 	case defaultFileReader:
 		return
 	default:
-		t.Errorf("Expecting DefaultReader but got %T", err)
+		t.Errorf("Expecting DefaultReader but got %T", handler)
 	}
 }
 
