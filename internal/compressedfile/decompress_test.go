@@ -73,12 +73,16 @@ func TestFileTypeDetecterWithGzipHeader(t *testing.T) {
 	}
 	defer file.Close()
 
-	// TODO: not a gzip file, detected as gzip if check header byte only
 	handler, err := detectFileType(file)
 	if err != nil {
+		t.Fatal(err)
+	}
+
+	switch handler.(type) {
+	case bzip2Reader:
 		return
-	} else {
-		t.Errorf("Expected GzipHandler but got %T", handler)
+	default:
+		t.Errorf("Expected bzip2Reader but got %T", handler)
 	}
 }
 
