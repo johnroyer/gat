@@ -115,10 +115,10 @@ func TestFileTypeDetectingWithBzip2HeaderOnly(t *testing.T) {
 
 	// file size is too small to be a bzip2 file
 	switch handler.(type) {
-	case bzip2Reader:
+	case defaultFileReader:
 		return
 	default:
-		t.Errorf("Expecting BzipReader but got %T", handler)
+		t.Errorf("Expecting DefaultFileReader but got %T", handler)
 	}
 }
 
