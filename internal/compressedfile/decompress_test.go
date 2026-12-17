@@ -131,7 +131,7 @@ func TestFileTypeDetectingWithBzip2Header(t *testing.T) {
 	// TODO: header match bzip2, but not a bzip2 compressed file
 	handler, err := detectFileType(file)
 	if err != nil {
-		t.Error("Error detecing file with bzip2 header", err)
+		t.Error("Not bzip2 compressed file but detected as bzip2", err)
 	}
 
 	switch handler.(type) {
