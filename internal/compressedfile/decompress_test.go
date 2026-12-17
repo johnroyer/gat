@@ -13,7 +13,7 @@ func TestDetecingEmptyFile(t *testing.T) {
 
 	handler, err := detectFileType(file)
 	if err != nil {
-		t.Error(err)
+		t.Fatal(err)
 	}
 
 	switch handler.(type) {
@@ -69,7 +69,7 @@ func TestFileTypeDetecterWithGzipHeaderOnly(t *testing.T) {
 func TestFileTypeDetecterWithGzipHeader(t *testing.T) {
 	file, err := os.Open("testdata/gzipHeader.bin")
 	if err != nil {
-		t.Error(err)
+		t.Fatal(err)
 	}
 	defer file.Close()
 
@@ -185,7 +185,7 @@ func TestFileTypeDetectingWithZstdHeaderOnly(t *testing.T) {
 func TestFileTypeDetectingWithZstdHeader(t *testing.T) {
 	file, err := os.Open("testdata/zstdHeader.bin")
 	if err != nil {
-		t.Error(err)
+		t.Fatal(err)
 	}
 
 	handler, err := detectFileType(file)
