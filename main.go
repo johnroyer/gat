@@ -42,7 +42,7 @@ func printFile(filename string) error {
 
 	fileHandler, typeCheckError := compressedfile.NewHandler(file)
 	if typeCheckError != nil {
-		return fmt.Errorf("failed to read file: %s\n", filename)
+		return typeCheckError
 	}
 	if fileHandler == nil {
 		return fmt.Errorf("failed to read file: %s\n", filename)
@@ -51,7 +51,7 @@ func printFile(filename string) error {
 
 	err = fileHandler.CopyTo(os.Stdout)
 	if err != nil {
-		return fmt.Errorf("error occurs reading %s: %s\n", filename, err.Error())
+		return err
 	}
 
 	return nil
