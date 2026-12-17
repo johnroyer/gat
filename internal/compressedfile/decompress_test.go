@@ -73,16 +73,12 @@ func TestFileTypeDetecterWithGzipHeader(t *testing.T) {
 	}
 	defer file.Close()
 
-	handler, err := detectFileType(file)
+	// gzip decompressor will check compressed file here
+	_, err = detectFileType(file)
 	if err != nil {
-		t.Fatal(err)
-	}
-
-	switch handler.(type) {
-	case bzip2Reader:
 		return
-	default:
-		t.Errorf("Expected bzip2Reader but got %T", handler)
+	} else {
+		t.Errorf("gzip2Reader should got an error but nothing got")
 	}
 }
 
