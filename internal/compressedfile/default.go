@@ -8,8 +8,8 @@ type defaultFileReader struct {
 }
 
 func (r defaultFileReader) matches(fileHeader []byte) bool {
-	// TODO
-	return false
+	// always output original file content
+	return true
 }
 
 func (r defaultFileReader) CopyTo(writer io.Writer) error {
