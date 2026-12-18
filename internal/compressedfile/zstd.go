@@ -13,7 +13,8 @@ type zstdReader struct {
 }
 
 func (r zstdReader) matches(fileHeader []byte) bool {
-	if len(fileHeader) < 5 {
+	// zstd --no-check
+	if len(fileHeader) < 9 {
 		return false
 	}
 
