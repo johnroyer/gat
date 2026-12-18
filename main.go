@@ -10,7 +10,7 @@ import (
 
 func main() {
 	if len(os.Args) < 2 {
-		print(`Uage:
+		print(`Usage:
     gat [FILE]...
 `)
 	}
