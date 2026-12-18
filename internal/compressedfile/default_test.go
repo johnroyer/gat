@@ -49,7 +49,7 @@ func TestReadContentFromKnownTypeFile(t *testing.T) {
 	fileHandler.CopyTo(&outputData)
 	expected := []byte{0xff, 0x08}
 
-	if bytes.Compare(outputData.Bytes(), expected) != 0 {
+	if !bytes.Equal(outputData.Bytes(), expected) {
 		t.Errorf("Expecting context \"FF08\", but got %s", &outputData)
 	}
 }
