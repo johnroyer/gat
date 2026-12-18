@@ -2,7 +2,6 @@ package compressedfile
 
 import (
 	"bufio"
-	"bytes"
 	"errors"
 	"io"
 )
@@ -23,52 +22,29 @@ func NewHandler(reader io.Reader) (CompressedFileReader, error) {
 
 type compressedFileHandler interface {
 	CompressedFileReader
-	getHeader() []byte
-	getMinimumFileSize() int
+	matches([]byte) bool
 	withReader(reader io.Reader) (compressedFileHandler, error)
 }
 
 type compressedFile struct {
-	header          []byte
-	minimumFileSize int // in bytes
-}
-
-func (handler compressedFile) getHeader() []byte {
-	return handler.header
-}
-
-func (handler compressedFile) getMinimumFileSize() int {
-	return handler.minimumFileSize
 }
 
 // available decompressors
 var availableReaders = []compressedFileHandler{
 	gzipReader{
-		compressedFile{
-			header:          []byte{0x1f, 0x8b},
-			minimumFileSize: 30, // `gzip -n`
-		},
+		compressedFile{},
 		nil,
 	},
 	bzip2Reader{
-		compressedFile{
-			header:          []byte{0x42, 0x5a, 0x68},
-			minimumFileSize: 14,
-		},
+		compressedFile{},
 		nil,
 	},
 	zstdReader{
-		compressedFile{
-			header:          []byte{0x28, 0xb5, 0x2f, 0xfd},
-			minimumFileSize: 9, // `zstd --no-check`
-		},
+		compressedFile{},
 		nil,
 	},
 	defaultFileReader{
-		compressedFile{
-			header:          nil,
-			minimumFileSize: 0,
-		},
+		compressedFile{},
 		nil,
 	},
 }
@@ -80,23 +56,13 @@ func detectFileType(reader io.Reader) (compressedFileHandler, error) {
 	if err == nil || errors.Is(err, io.EOF) {
 		if len(read) == 0 {
 			// empty file
-			defaultFileHandler := defaultFileReader{compressedFile{header: nil}, bufferReader}
+			defaultFileHandler := defaultFileReader{compressedFile{}, bufferReader}
 			return defaultFileHandler, nil
 		}
 
 		if len(read) > 0 {
 			for _, handler := range availableReaders {
-				if len(read) < handler.getMinimumFileSize() {
-					// file is too small to be a compressed file
-					continue
-				}
-
-				header := handler.getHeader()
-				if header == nil {
-					return handler.withReader(bufferReader)
-				}
-
-				if bytes.HasPrefix(read, header) == true {
+				if handler.matches(read) {
 					return handler.withReader(bufferReader)
 				}
 			}
