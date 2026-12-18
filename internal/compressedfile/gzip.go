@@ -11,6 +11,11 @@ type gzipReader struct {
 	reader io.Reader
 }
 
+func (r gzipReader) matches(fileHeader []byte) bool {
+	// TODO
+	return false
+}
+
 func (r gzipReader) CopyTo(writer io.Writer) error {
 	_, err := io.Copy(writer, r.reader)
 	return err

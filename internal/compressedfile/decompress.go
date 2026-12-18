@@ -25,6 +25,7 @@ type compressedFileHandler interface {
 	CompressedFileReader
 	getHeader() []byte
 	getMinimumFileSize() int
+	matches([]byte) bool
 	withReader(reader io.Reader) (compressedFileHandler, error)
 }
 

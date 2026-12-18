@@ -11,6 +11,11 @@ type zstdReader struct {
 	decoder *zstd.Decoder
 }
 
+func (r zstdReader) matches(fileHeader []byte) bool {
+	// TODO
+	return false
+}
+
 func (r zstdReader) CopyTo(writer io.Writer) error {
 	defer r.decoder.Close()
 	_, err := io.Copy(writer, r.decoder)

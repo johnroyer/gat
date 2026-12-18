@@ -7,6 +7,11 @@ type defaultFileReader struct {
 	reader io.Reader
 }
 
+func (r defaultFileReader) matches(fileHeader []byte) bool {
+	// TODO
+	return false
+}
+
 func (r defaultFileReader) CopyTo(writer io.Writer) error {
 	_, err := io.Copy(writer, r.reader)
 	return err
