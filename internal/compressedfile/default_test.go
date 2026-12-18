@@ -6,6 +6,22 @@ import (
 	"testing"
 )
 
+func TestFileHeaderMatcher(t *testing.T) {
+	header := make([]byte, 8)
+
+	handler := defaultFileReader{
+		compressedFile{
+			header:          nil,
+			minimumFileSize: 0,
+		},
+		nil,
+	}
+
+	if handler.matches(header) != true {
+		t.Errorf("matches() on DefaultReader should always return true, but got false")
+	}
+}
+
 func TestReadContentFromPlainText(t *testing.T) {
 	targetFile := "testdata/plain.txt"
 
