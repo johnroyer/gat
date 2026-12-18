@@ -1,6 +1,7 @@
 package compressedfile
 
 import (
+	"bytes"
 	"io"
 
 	"github.com/klauspost/compress/zstd"
@@ -12,8 +13,15 @@ type zstdReader struct {
 }
 
 func (r zstdReader) matches(fileHeader []byte) bool {
-	// TODO
-	return false
+	if len(fileHeader) < 5 {
+		return false
+	}
+
+	if !bytes.HasPrefix(fileHeader, []byte{0x28, 0xb5, 0x2f, 0xfd}) {
+		return false
+	}
+
+	return true
 }
 
 func (r zstdReader) CopyTo(writer io.Writer) error {
