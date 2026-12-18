@@ -13,6 +13,7 @@ func main() {
 		print(`Usage:
     gat [FILE]...
 `)
+		os.Exit(1)
 	}
 
 	hasFailed := false
