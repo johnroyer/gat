@@ -2,7 +2,6 @@ package compressedfile
 
 import (
 	"bufio"
-	"bytes"
 	"errors"
 	"io"
 )
@@ -87,17 +86,7 @@ func detectFileType(reader io.Reader) (compressedFileHandler, error) {
 
 		if len(read) > 0 {
 			for _, handler := range availableReaders {
-				if len(read) < handler.getMinimumFileSize() {
-					// file is too small to be a compressed file
-					continue
-				}
-
-				header := handler.getHeader()
-				if header == nil {
-					return handler.withReader(bufferReader)
-				}
-
-				if bytes.HasPrefix(read, header) == true {
+				if handler.matches(read) {
 					return handler.withReader(bufferReader)
 				}
 			}
