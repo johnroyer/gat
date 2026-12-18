@@ -10,10 +10,7 @@ func TestFileHeaderMatcher(t *testing.T) {
 	header := make([]byte, 8)
 
 	handler := defaultFileReader{
-		compressedFile{
-			header:          nil,
-			minimumFileSize: 0,
-		},
+		compressedFile{},
 		nil,
 	}
 
