@@ -13,13 +13,13 @@ type gzipReader struct {
 }
 
 func (r gzipReader) matches(fileHeader []byte) bool {
-	// check header
-	if !bytes.HasPrefix(fileHeader, []byte{0x1f, 0x8b}) {
+	// minimum file size is 20 bytes
+	if len(fileHeader) < 20 {
 		return false
 	}
 
-	// minimum file size is 20 bytes
-	if len(fileHeader) < 20 {
+	// check header
+	if !bytes.HasPrefix(fileHeader, []byte{0x1f, 0x8b}) {
 		return false
 	}
 
